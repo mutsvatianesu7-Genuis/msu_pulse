@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSU Pulse — Midlands State University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-900: #0d2818;
+    --green-800: #163d26;
+    --green-700: #1e5233;
+    --green-600: #276840;
+    --green-500: #2e7d4f;
+    --green-400: #3d9e65;
+    --green-300: #5abe84;
+    --green-200: #90d4ab;
+    --green-100: #c5ebda;
+    --green-50: #eaf7f0;
+    --gold-900: #5a3e00;
+    --gold-800: #8a5f00;
+    --gold-700: #b37d00;
+    --gold-600: #d4970a;
+    --gold-500: #e8ab1a;
+    --gold-400: #f0bc3a;
+    --gold-300: #f5cc66;
+    --gold-200: #f9dd99;
+    --gold-100: #fcecc0;
+    --gold-50: #fef8e6;
+    --ink: #0f0f0f;
+    --ink-muted: #3a3a3a;
+    --ink-faint: #6b6b6b;
+    --surface: #ffffff;
+    --surface-2: #f7f7f5;
+    --surface-3: #efede8;
+    --border: rgba(0,0,0,0.09);
+    --border-strong: rgba(0,0,0,0.18);
+    --red: #c0392b;
+    --blue: #1a6fa8;
+  }
+  [data-theme="dark"] {
+    --ink: #f0ede6;
+    --ink-muted: #b5b0a5;
+    --ink-faint: #7a756c;
+    --surface: #121210;
+    --surface-2: #1c1b18;
+    --surface-3: #252420;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.15);
+    --green-50: #0d2818;
+    --gold-50: #2a1e00;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ── TICKER ── */
+  .ticker-bar {
+    background: var(--green-800);
+    color: #fff;
+    font-size: 12.5px;
+    font-family: 'DM Mono', monospace;
+    padding: 7px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 60s linear infinite;
+    padding-left: 100%;
+  }
+  .ticker-inner span { margin: 0 40px; }
+  .ticker-inner span::before { content: "◆ "; color: var(--gold-400); }
+  @keyframes ticker { to { transform: translateX(-100%); } }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 30px;
+    z-index: 90;
+  }
+  .header-top {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-block { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-crest {
+    width: 42px; height: 42px;
+    background: var(--green-700);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-crest svg { width: 24px; height: 24px; }
+  .logo-text { line-height: 1; }
+  .logo-text .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-700);
+    letter-spacing: -0.3px;
+  }
+  .logo-text .sub {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .header-search {
+    flex: 1;
+    max-width: 360px;
+    margin-left: auto;
+    position: relative;
+  }
+  .header-search input {
+    width: 100%;
+    padding: 9px 36px 9px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .header-search input:focus { border-color: var(--green-400); background: var(--surface); }
+  .header-search .search-icon {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    color: var(--ink-faint); pointer-events: none; font-size: 15px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-theme {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+  .btn-theme:hover { background: var(--surface-3); }
+  .btn-notify {
+    padding: 8px 16px;
+    background: var(--green-700);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-notify:hover { background: var(--green-600); }
+
+  /* ── NAV ── */
+  .main-nav {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 13px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-faint);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    user-select: none;
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: var(--green-600); border-bottom-color: var(--green-600); }
+
+  /* ── MAIN LAYOUT ── */
+  .page-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+  }
+  @media (max-width: 900px) {
+    .page-wrap { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+
+  /* ── HERO ── */
+  .hero-card {
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 24px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .hero-card:hover { transform: translateY(-2px); }
+  .hero-img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    display: block;
+    background: var(--green-800);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--green-800) 0%, var(--green-600) 50%, var(--gold-700) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-img-inner::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+  }
+  .hero-svg-deco { opacity: 0.15; }
+  .hero-body { padding: 22px 26px 24px; }
+  .hero-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .cat-badge {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .cat-sports { background: var(--green-100); color: var(--green-700); }
+  [data-theme="dark"] .cat-sports { background: var(--green-800); color: var(--green-200); }
+  .cat-academics { background: #dbeafe; color: #1e40af; }
+  [data-theme="dark"] .cat-academics { background: #1e3a5f; color: #93c5fd; }
+  .cat-events { background: var(--gold-100); color: var(--gold-800); }
+  [data-theme="dark"] .cat-events { background: #3a2800; color: var(--gold-200); }
+  .cat-student-life { background: #fce7f3; color: #9d174d; }
+  [data-theme="dark"] .cat-student-life { background: #3d0a20; color: #f9a8d4; }
+  .cat-research { background: #ede9fe; color: #5b21b6; }
+  [data-theme="dark"] .cat-research { background: #2e1a5a; color: #c4b5fd; }
+  .cat-culture { background: #ffedd5; color: #9a3412; }
+  [data-theme="dark"] .cat-culture { background: #3a1500; color: #fdba74; }
+  .cat-breaking { background: #fee2e2; color: #991b1b; }
+  [data-theme="dark"] .cat-breaking { background: #450a0a; color: #fca5a5; }
+  .hero-time { font-size: 12px; color: var(--ink-faint); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .hero-excerpt { font-size: 14.5px; color: var(--ink-muted); line-height: 1.65; margin-bottom: 16px; }
+  .hero-author { display: flex; align-items: center; gap: 10px; }
+  .author-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--green-600);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: #fff;
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 13px; font-weight: 500; }
+  .author-dept { font-size: 12px; color: var(--ink-faint); }
+
+  /* ── NEWS GRID ── */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .section-title span { color: var(--green-600); }
+  .see-all {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--green-600);
+    cursor: pointer;
+    text-decoration: none;
+    padding: 5px 12px;
+    border: 1px solid var(--green-300);
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .see-all:hover { background: var(--green-50); }
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 600px) { .news-grid { grid-template-columns: 1fr; } }
+  .news-card {
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .news-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .card-thumb {
+    height: 150px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 42px;
+    flex-shrink: 0;
+  }
+  .card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+  .card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    color: var(--ink);
+    flex: 1;
+  }
+  .card-excerpt { font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 12px; }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: auto;
+  }
+  .card-author { font-size: 12px; color: var(--ink-faint); }
+  .card-reactions { display: flex; align-items: center; gap: 12px; }
+  .reaction-btn {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--ink-faint);
+    cursor: pointer; border: none; background: none;
+    padding: 3px 6px; border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    font-family: 'Outfit', sans-serif;
+  }
+  .reaction-btn:hover { background: var(--surface-3); color: var(--ink); }
+  .reaction-btn.liked { color: var(--red); }
+  .reaction-btn.bookmarked { color: var(--green-600); }
+
+  /* ── LIVE SCORES STRIP ── */
+  .live-strip {
+    background: var(--green-900);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+  [data-theme="dark"] .live-strip { background: var(--green-800); }
+  .live-strip-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .live-label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #4ade80;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:0.6; transform:scale(1.3)} }
+  .scores-row { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .scores-row::-webkit-scrollbar { display: none; }
+  .score-card {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+    min-width: 150px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .score-sport { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--gold-300); margin-bottom: 6px; }
+  .score-teams { display: flex; flex-direction: column; gap: 4px; }
+  .score-team { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+  .score-name { font-weight: 500; }
+  .score-num { font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 500; color: #fff; }
+  .score-num.leading { color: var(--gold-300); }
+  .score-status {
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px;
+    margin-top: 6px; color: #4ade80;
+  }
+  .score-status.ended { color: var(--ink-faint); }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+  .sidebar-card {
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .sidebar-card-header {
+    padding: 14px 18px 12px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sidebar-card-header .icon { font-size: 16px; }
+
+  /* trending */
+  .trend-list { padding: 6px 0; }
+  .trend-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 11px 18px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid var(--border);
+  }
+  .trend-item:last-child { border-bottom: none; }
+  .trend-item:hover { background: var(--surface-2); }
+  .trend-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--green-400);
+    min-width: 20px;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+  .trend-text { font-size: 13.5px; font-weight: 500; line-height: 1.4; color: var(--ink); }
+  .trend-meta { font-size: 11.5px; color: var(--ink-faint); margin-top: 2px; }
+
+  /* upcoming */
+  .event-list { padding: 6px 0; }
+  .event-item {
+    display: flex; gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-date-block {
+    flex-shrink: 0;
+    background: var(--green-50);
+    border-radius: 8px;
+    width: 44px; height: 48px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 1px solid var(--green-100);
+  }
+  [data-theme="dark"] .event-date-block { background: var(--green-900); border-color: var(--green-800); }
+  .event-day { font-size: 18px; font-weight: 700; color: var(--green-700); line-height: 1; font-family: 'DM Mono', monospace; }
+  [data-theme="dark"] .event-day { color: var(--green-300); }
+  .event-month { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--green-600); }
+  .event-title { font-size: 13.5px; font-weight: 500; color: var(--ink); margin-bottom: 3px; line-height: 1.35; }
+  .event-loc { font-size: 12px; color: var(--ink-faint); }
+
+  /* poll */
+  .poll-body { padding: 16px 18px; }
+  .poll-q { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 14px; line-height: 1.45; }
+  .poll-option {
+    margin-bottom: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .poll-option:hover { border-color: var(--green-400); }
+  .poll-option.selected { border-color: var(--green-600); }
+  .poll-bar-wrap { position: relative; padding: 9px 12px; }
+  .poll-bar {
+    position: absolute; inset: 0; border-radius: 6px;
+    background: var(--green-50);
+    transform-origin: left;
+    transition: width 0.5s ease;
+  }
+  [data-theme="dark"] .poll-bar { background: var(--green-900); }
+  .poll-option.selected .poll-bar { background: var(--green-100); }
+  [data-theme="dark"] .poll-option.selected .poll-bar { background: var(--green-800); }
+  .poll-text { position: relative; font-size: 13.5px; font-weight: 500; display: flex; justify-content: space-between; }
+  .poll-pct { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--green-700); font-weight: 600; }
+  [data-theme="dark"] .poll-pct { color: var(--green-300); }
+  .poll-footer { font-size: 12px; color: var(--ink-faint); padding: 10px 18px 16px; border-top: 1px solid var(--border); }
+
+  /* ── ARTICLE MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 200;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border-radius: 16px;
+    width: 100%; max-width: 700px;
+    animation: modalIn 0.25s ease;
+    margin-bottom: 40px;
+  }
+  @keyframes modalIn { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .modal-header {
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .modal-close {
+    margin-left: auto; flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--ink-faint);
+    line-height: 1;
+    transition: background 0.15s;
+  }
+  .modal-close:hover { background: var(--surface-3); }
+  .modal-body { padding: 24px 28px; }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 700; line-height: 1.25;
+    color: var(--ink); margin-bottom: 16px;
+  }
+  .modal-thumb {
+    width: 100%; border-radius: 10px; margin-bottom: 20px;
+    height: 220px; display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+  }
+  .modal-content p { font-size: 15px; line-height: 1.75; color: var(--ink-muted); margin-bottom: 14px; }
+  .modal-content p:first-child { color: var(--ink); font-size: 15.5px; }
+  .modal-byline {
+    font-size: 12.5px; color: var(--ink-faint);
+    padding-top: 16px; border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+
+  /* ── NO RESULTS ── */
+  .no-results {
+    grid-column: 1/-1;
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 15px;
+  }
+  .no-results .big { font-size: 42px; margin-bottom: 12px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-900);
+    color: rgba(255,255,255,0.7);
+    margin-top: 40px;
+    padding: 30px 24px;
+    text-align: center;
+    font-size: 13px;
+  }
+  footer strong { color: #fff; }
+  footer .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+  footer a { color: var(--gold-300); text-decoration: none; font-size: 12.5px; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── THUMB COLORS ── */
+  .thumb-green { background: linear-gradient(135deg, var(--green-700), var(--green-900)); }
+  .thumb-gold { background: linear-gradient(135deg, var(--gold-600), var(--gold-900)); }
+  .thumb-blue { background: linear-gradient(135deg, #1a6fa8, #0c3d6e); }
+  .thumb-red { background: linear-gradient(135deg, #c0392b, #7b241c); }
+  .thumb-purple { background: linear-gradient(135deg, #6c3483, #2e1a47); }
+  .thumb-teal { background: linear-gradient(135deg, #0e7b7b, #044f4f); }
+</style>
+</head>
+<body>
+
+<!-- Breaking News Ticker -->
+<div class="ticker-bar" id="ticker">
+  <div class="ticker-inner">
+    <span>MSU Football team qualifies for national championship finals</span>
+    <span>Vice Chancellor announces expansion of Engineering faculty</span>
+    <span>MSU ranked top research institution in Midlands Province</span>
+    <span>Registration for Semester 2 opens May 15 – check student portal</span>
+    <span>Campus Wi-Fi upgrade complete – faster speeds across all hostels</span>
+    <span>Annual Cultural Gala set for June 7 at the Great Hall</span>
+    <span>MSU students sweep Zimbabwe Science Olympiad top 3 spots</span>
+    <span>New library digital resources accessible 24/7 from any device</span>
+    <span>Postgraduate applications for 2026 now open – apply online</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-top">
+    <a class="logo-block" href="#">
+      <div class="logo-crest">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L3 7v5c0 5.25 3.85 10.15 9 11.35C17.15 22.15 21 17.25 21 12V7L12 2z" fill="#2e7d4f" stroke="#5abe84" stroke-width="1.2"/>
+          <path d="M9 12l2 2 4-4" stroke="#f0bc3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="name">MSU Pulse</div>
+        <div class="sub">Midlands State University</div>
+      </div>
+    </a>
+    <div class="header-search">
+      <input type="text" id="searchInput" placeholder="Search campus news…" oninput="handleSearch()" />
+      <span class="search-icon">⌕</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+      <button class="btn-notify" onclick="alert('Notifications enabled! You\'ll get updates for MSU Pulse.')">🔔 Subscribe</button>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="nav-inner" id="navTabs">
+      <div class="nav-tab active" data-cat="all" onclick="setCategory(this, 'all')">All Stories</div>
+      <div class="nav-tab" data-cat="sports" onclick="setCategory(this, 'sports')">⚽ Sports</div>
+      <div class="nav-tab" data-cat="academics" onclick="setCategory(this, 'academics')">📚 Academics</div>
+      <div class="nav-tab" data-cat="events" onclick="setCategory(this, 'events')">🎉 Events</div>
+      <div class="nav-tab" data-cat="student-life" onclick="setCategory(this, 'student-life')">🏠 Student Life</div>
+      <div class="nav-tab" data-cat="research" onclick="setCategory(this, 'research')">🔬 Research</div>
+      <div class="nav-tab" data-cat="culture" onclick="setCategory(this, 'culture')">🎭 Culture</div>
+    </div>
+  </nav>
+</header>
+
+<!-- Main Content -->
+<div class="page-wrap">
+  <main id="mainContent">
+
+    <!-- Hero -->
+    <div class="hero-card" id="heroCard" onclick="openArticle(0)">
+      <div class="hero-img">
+        <div class="hero-img-inner">
+          <svg class="hero-svg-deco" width="400" height="300" viewBox="0 0 400 300">
+            <circle cx="200" cy="150" r="120" stroke="white" stroke-width="1" fill="none"/>
+            <circle cx="200" cy="150" r="80" stroke="white" stroke-width="0.5" fill="none"/>
+            <line x1="0" y1="150" x2="400" y2="150" stroke="white" stroke-width="0.5"/>
+            <line x1="200" y1="0" x2="200" y2="300" stroke="white" stroke-width="0.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-meta">
+          <span class="cat-badge cat-sports">Sports</span>
+          <span class="hero-time">2 hours ago</span>
+        </div>
+        <h1 class="hero-title">MSU Mighty Eagles Advance to ZIMBABWE Universities Sports Finals for First Time in a Decade</h1>
+        <p class="hero-excerpt">The Midlands State University football team delivered a breathtaking performance at Harare National Stadium, defeating rivals UZ 3–1 in the semifinal. Coach Moyo credits the team's disciplined training regime and campus facilities upgrade for the historic achievement.</p>
+        <div class="hero-author">
+          <div class="author-avatar">TM</div>
+          <div>
+            <div class="author-name">Tafadzwa Moyana</div>
+            <div class="author-dept">Sports Correspondent · MSU Pulse</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Scores -->
+    <div class="live-strip" id="liveStrip">
+      <div class="live-strip-header">
+        <div class="live-label">
+          <div class="live-dot"></div>
+          Live & Recent Scores
+        </div>
+        <span style="font-size: 12px; color: rgba(255,255,255,0.5);">Updated now</span>
+      </div>
+      <div class="scores-row">
+        <div class="score-card">
+          <div class="score-sport">Football</div>
+          <div class="score-teams">
+            <div class="score-team"><span class="score-name">MSU Eagles</span><span class="score-num leading">3</span></div>
+            <div class="score-team"><span class="score-name">CUT Lions</span><span class="score-num">1</span></div>
+          </div>
+          <div class="score-status">Full Time</div>
+        </div>
+        <div class="score-card">
+          <div class="score-sport">Basketball</div>
+          <div class="score-teams">
+            <div class="score-team"><span class="score-name">MSU Hoops</span><span class="score-num">54</span></div>
+            <div class="score-team"><span class="score-name">WSU Bulls</span><span class="score-num leading">57</span></div>
+          </div>
+          <div class="score-status" style="color:#fbbf24;">Q3 · 4:22</div>
+        </div>
+        <div class="score-card">
+          <div class="score-sport">Netball</div>
+          <div class="score-teams">
+            <div class="score-team"><span class="score-name">MSU Queens</span><span class="score-num leading">28</span></div>
+            <div class="score-team"><span class="score-name">GZU Stars</span><span class="score-num">22</span></div>
+          </div>
+          <div class="score-status">Full Time</div>
+        </div>
+        <div class="score-card">
+          <div class="score-sport">Athletics</div>
+          <div class="score-teams">
+            <div class="score-team"><span class="score-name">100m Final</span><span class="score-num leading">—</span></div>
+            <div class="score-team"><span class="score-name">Today 3:00 PM</span><span class="score-num">—</span></div>
+          </div>
+          <div class="score-status" style="color:var(--gold-300);">Upcoming</div>
+        </div>
+        <div class="score-card">
+          <div class="score-sport">Chess</div>
+          <div class="score-teams">
+            <div class="score-team"><span class="score-name">MSU Pawns</span><span class="score-num leading">4</span></div>
+            <div class="score-team"><span class="score-name">NUST Knights</span><span class="score-num">2</span></div>
+          </div>
+          <div class="score-status">Full Time</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- News Grid Section -->
+    <div class="section-header">
+      <h2 class="section-title">Latest <span>Stories</span></h2>
+      <span class="see-all" onclick="setCategory(document.querySelector('[data-cat=\'all\']'), 'all')">View all →</span>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <!-- populated by JS -->
+    </div>
+    <div id="noResults" style="display:none;" class="no-results">
+      <div class="big">🔍</div>
+      No stories found. Try a different search or category.
+    </div>
+
+  </main>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Trending -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">🔥 Trending <span class="icon"></span></div>
+      <div class="trend-list" id="trendingList"></div>
+    </div>
+
+    <!-- Upcoming Events -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">📅 Upcoming Events</div>
+      <div class="event-list" id="eventList"></div>
+    </div>
+
+    <!-- Poll -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">📊 Campus Poll</div>
+      <div class="poll-body">
+        <p class="poll-q">What area do you think MSU should invest more in?</p>
+        <div id="pollOptions"></div>
+      </div>
+      <div class="poll-footer" id="pollFooter">1,247 votes · Ends Friday</div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">🔗 Quick Links</div>
+      <div style="padding: 14px 18px; display:flex; flex-direction:column; gap:8px;">
+        <a href="#" style="font-size:13.5px; color:var(--green-600); padding:8px 12px; background:var(--green-50); border-radius:8px; text-decoration:none; font-weight:500; display:flex; align-items:center; gap:8px;" onclick="return false;">📋 Student Portal</a>
+        <a href="#" style="font-size:13.5px; color:var(--blue); padding:8px 12px; background:#eff6ff; border-radius:8px; text-decoration:none; font-weight:500; display:flex; align-items:center; gap:8px;" onclick="return false;">📖 Library Resources</a>
+        <a href="#" style="font-size:13.5px; color:var(--gold-800); padding:8px 12px; background:var(--gold-50); border-radius:8px; text-decoration:none; font-weight:500; display:flex; align-items:center; gap:8px;" onclick="return false;">📅 Academic Calendar</a>
+        <a href="#" style="font-size:13.5px; color:#6d28d9; padding:8px 12px; background:#f5f3ff; border-radius:8px; text-decoration:none; font-weight:500; display:flex; align-items:center; gap:8px;" onclick="return false;">🎓 Exams Timetable</a>
+        <a href="#" style="font-size:13.5px; color:#be185d; padding:8px 12px; background:#fdf2f8; border-radius:8px; text-decoration:none; font-weight:500; display:flex; align-items:center; gap:8px;" onclick="return false;">🏥 Health Services</a>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Article Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-header">
+      <div>
+        <div id="modalMeta" style="display:flex; gap:8px; align-items:center; margin-bottom:8px;"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-thumb" id="modalThumb"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-content" id="modalContent"></div>
+      <div class="modal-byline" id="modalByline"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>MSU Pulse</strong> — The Official Digital Media of Midlands State University, Gweru<br>
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Submit a Story</a>
+    <a href="#">Advertise</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Contact</a>
+    <a href="#">Archive</a>
+  </div>
+  <div style="margin-top:14px; font-size:11.5px; opacity:0.5;">© 2026 MSU Pulse · All rights reserved · Midlands State University · Zimbabwe</div>
+</footer>
+
+<script>
+const articles = [
+  {
+    id: 0,
+    cat: 'sports',
+    badge: 'cat-sports',
+    label: 'Sports',
+    emoji: '⚽',
+    thumbClass: 'thumb-green',
+    title: 'MSU Mighty Eagles Advance to Zimbabwe Universities Sports Finals for First Time in a Decade',
+    excerpt: 'The MSU football team delivered a breathtaking performance at Harare National Stadium, defeating UZ 3–1 in the semifinal. Coach Moyo credits the team\'s disciplined training regime.',
+    author: 'Tafadzwa Moyana',
+    time: '2h ago',
+    likes: 312,
+    comments: 48,
+    full: ['The Midlands State University Mighty Eagles have made history by advancing to the Zimbabwe Universities Sports Association (ZUSA) football finals for the first time in ten years, defeating the University of Zimbabwe Hurricanes 3–1 in a high-octane semifinal clash held at Harare National Stadium on Saturday.', 'Goals from Blessing Chikwanda (12\'), Tinashe Mpofu (55\'), and a stunning free kick from captain Ruvimbo Nhamo (78\') sealed the dominant victory, with UZ\'s consolation goal coming from a penalty in the 82nd minute.', '"This is a testament to the hard work of these young men and the investment MSU has made in sports infrastructure," said Head Coach Bernard Moyo post-match. "We have the talent, the discipline, and now we have the belief."', 'The finals are scheduled for May 18 at Bulawayo Athletic Club, where the Eagles will face NUST Bullets. Students are encouraged to travel and support the team. Buses will be organised through the SRC.']
+  },
+  {
+    id: 1,
+    cat: 'academics',
+    badge: 'cat-academics',
+    label: 'Academics',
+    emoji: '📚',
+    thumbClass: 'thumb-blue',
+    title: 'Faculty of Science & Technology Launches New AI and Data Science Programme for 2026',
+    excerpt: 'MSU will begin enrolling students into a cutting-edge Bachelor of Science in Artificial Intelligence & Data Science programme from August 2026.',
+    author: 'Dr. Linda Chuma',
+    time: '5h ago',
+    likes: 204,
+    comments: 33,
+    full: ['Midlands State University\'s Faculty of Science and Technology has officially announced the launch of a Bachelor of Science Honours degree in Artificial Intelligence and Data Science, effective August 2026.', 'The programme, developed in partnership with industry leaders including Econet Wireless and Standard Chartered Zimbabwe, will equip graduates with skills in machine learning, big data analytics, cloud computing, and ethical AI development.', '"We are responding to a critical skills gap in Zimbabwe and the region," said Dean of Science Prof. Martin Murewa. "Graduates of this programme will be among the most sought-after professionals on the continent."', 'Applications are currently open via the MSU student portal. The programme runs over four years and includes a mandatory industrial attachment component in third year.']
+  },
+  {
+    id: 2,
+    cat: 'events',
+    badge: 'cat-events',
+    label: 'Events',
+    emoji: '🎉',
+    thumbClass: 'thumb-gold',
+    title: 'Annual Cultural Gala 2026: "Roots & Routes" Promises a Night of Heritage and Artistry',
+    excerpt: 'The Great Hall will come alive on June 7 with performances from 14 student cultural groups, showcasing Zimbabwean and pan-African heritage.',
+    author: 'Nompilo Sibanda',
+    time: '1d ago',
+    likes: 176,
+    comments: 27,
+    full: ['The Midlands State University Students Representative Council (SRC) has announced that the Annual Cultural Gala 2026, themed "Roots & Routes", will be held on Saturday, June 7 at the MSU Great Hall starting at 6:00 PM.', 'This year\'s event will feature performances from 14 registered student cultural groups, including traditional dance troupes, spoken word artists, a mbira ensemble, and contemporary Afrobeats performers.', '"We want every student to see themselves represented on that stage," said SRC Cultural Secretary Chiedza Mapfumo. "Zimbabwe\'s diversity is our strength, and this gala is a celebration of exactly that."', 'Tickets are priced at ZiG 500 for students and ZiG 1,200 for general admission. They are available from the SRC office or via the MSU Events app. All proceeds go toward the Cultural Heritage Scholarship Fund.']
+  },
+  {
+    id: 3,
+    cat: 'student-life',
+    badge: 'cat-student-life',
+    label: 'Student Life',
+    emoji: '🏠',
+    thumbClass: 'thumb-purple',
+    title: 'New On-Campus Cafeteria Opens at Northgate Residence — Student Reviews Are In',
+    excerpt: 'The long-awaited Northgate Food Court opened its doors this week, offering students eight food stalls with diverse menu options including local and international cuisine.',
+    author: 'Kudzai Mutasa',
+    time: '1d ago',
+    likes: 298,
+    comments: 71,
+    full: ['After months of anticipation, the Northgate Student Food Court officially opened on Monday, bringing eight unique food vendors to one of MSU\'s busiest residential areas.', 'The court features options ranging from traditional Zimbabwean sadza and stews to pizza, smoothies, and a dedicated vegetarian stall. Operating hours are 6 AM to 10 PM Monday through Sunday.', '"I literally cried. We\'ve been surviving on bread and peanut butter," joked second-year Commerce student Rutendo Dube. "The nyama choma spot is incredible."', 'Management has also installed free Wi-Fi, USB charging stations, and outdoor seating for up to 120 students. Feedback forms are available at each stall for the first two weeks of operation.']
+  },
+  {
+    id: 4,
+    cat: 'research',
+    badge: 'cat-research',
+    label: 'Research',
+    emoji: '🔬',
+    thumbClass: 'thumb-teal',
+    title: 'MSU Researchers Develop Low-Cost Solar Water Purifier for Rural Zimbabwean Communities',
+    excerpt: 'A team from the Department of Environmental Science has created a portable solar-powered water purification device that costs under USD 15 to produce.',
+    author: 'Prof. Chipo Nyambi',
+    time: '2d ago',
+    likes: 445,
+    comments: 62,
+    full: ['A groundbreaking research team led by Dr. Farai Zvobgo from MSU\'s Department of Environmental Science has developed an affordable solar-powered water purification unit designed for off-grid rural communities across Zimbabwe.', 'The device, which uses photovoltaic UV-C LED technology and activated charcoal filtration, can purify up to 50 litres of water per day at a production cost of under USD 15 per unit.', '"We specifically designed this to use locally sourced materials," said Dr. Zvobgo. "The entire device can be assembled in under two hours with no special tools."', 'Field trials in Gokwe and Binga districts showed a 94% reduction in waterborne pathogen levels. The team has applied for a ZINARA Innovation Grant to scale production, and discussions are underway with UNICEF Zimbabwe regarding distribution.']
+  },
+  {
+    id: 5,
+    cat: 'academics',
+    badge: 'cat-academics',
+    label: 'Academics',
+    emoji: '🎓',
+    thumbClass: 'thumb-blue',
+    title: 'Semester 2 Registration Opens May 15 — Everything You Need to Know',
+    excerpt: 'The Registrar\'s Office has released the full guidelines for Semester 2 registration, including deadlines, fee payment procedures, and course selection tips.',
+    author: 'Registrar\'s Office',
+    time: '3h ago',
+    likes: 521,
+    comments: 88,
+    full: ['The Office of the Registrar has officially announced that Semester 2 academic registration will open on Thursday, May 15, 2026 at 8:00 AM via the MSU Student Portal.', 'Students are reminded to clear all outstanding fees before registration. The Finance Department will be operating extended hours (7:30 AM – 5:30 PM) from May 12–16 to assist with payments.', 'Course selection priority will follow the standard system: Finalists first, then Third Years, Second Years, and First Years. Each student should log in at their allocated time to avoid system congestion.', '"Any student experiencing technical difficulties should report to the ICT Help Desk in the Main Administration Building," said Registrar Mr. Phillip Gatsi. "Do not wait until the last day."']
+  },
+  {
+    id: 6,
+    cat: 'sports',
+    badge: 'cat-sports',
+    label: 'Sports',
+    emoji: '🏀',
+    thumbClass: 'thumb-red',
+    title: 'MSU Hoops Face WSU Bulls in Nail-Biting Thriller — Game Still Live',
+    excerpt: 'The MSU basketball team trails by just 3 points heading into the final quarter against Western State University in today\'s ZUSA Regional Championship.',
+    author: 'Sports Desk',
+    time: 'Live',
+    likes: 189,
+    comments: 41,
+    full: ['MSU basketball fans are on the edge of their seats as the Midlands State University Hoops face the Western State University Bulls in what has become an absolute classic contest at the MSU Sports Complex.', 'At the end of the third quarter, the Bulls lead 57–54, but MSU guard Tanaka Chirinda has been unstoppable tonight with 18 points and 7 assists so far. Forward Simba Mwale also added 14 points off the bench.', '"We\'ve been in worse situations and come back," said point guard Chirinda during the timeout interview. "The crowd gives us energy. We\'re not done."', 'The final quarter is expected to tip off at 8:00 PM. Students can watch the live stream on the MSU Pulse YouTube channel or attend in person at the Sports Complex — entry is free with a valid student ID.']
+  },
+  {
+    id: 7,
+    cat: 'culture',
+    badge: 'cat-culture',
+    label: 'Culture',
+    emoji: '🎭',
+    thumbClass: 'thumb-gold',
+    title: 'MSU Drama Club Wins Best Production at National Varsity Theatre Festival',
+    excerpt: 'The MSU Drama Club\'s original play "Broken Soil" took home the top award at this year\'s Zimbabwe National Varsity Theatre Festival held in Mutare.',
+    author: 'Arts & Culture Desk',
+    time: '4d ago',
+    likes: 356,
+    comments: 55,
+    full: ['The Midlands State University Drama Club has brought home the coveted Best Overall Production award from the 2026 Zimbabwe National Varsity Theatre Festival, which was held at Mutare Theatre Club last weekend.', '"Broken Soil", an original play written and directed by final-year student Rufaro Chidokwe, tells the story of a farming family navigating land, identity, and generational conflict in post-independence Zimbabwe.', '"We wanted to create something that reflected our reality as young Zimbabweans," said Chidokwe, who also starred in the lead role. "I never imagined it would resonate so deeply with audiences."', 'The win marks the fourth time MSU has topped the national festival in the last seven years. The cast of 12 students will perform a homecoming show on May 2 at the MSU Great Hall. Admission is free.']
+  },
+  {
+    id: 8,
+    cat: 'student-life',
+    badge: 'cat-student-life',
+    label: 'Student Life',
+    emoji: '💻',
+    thumbClass: 'thumb-purple',
+    title: 'Campus Wi-Fi Upgrade Complete: Speeds Now 10x Faster Across All Hostels',
+    excerpt: 'MSU\'s ICT Department has completed a ZiG 4.2 million infrastructure upgrade, bringing gigabit-class Wi-Fi to all 12 residence blocks and faculty buildings.',
+    author: 'ICT Department',
+    time: '6h ago',
+    likes: 892,
+    comments: 134,
+    full: ['Midlands State University has completed a comprehensive Wi-Fi infrastructure overhaul, delivering speeds of up to 1 Gbps across all campus areas including all 12 residence halls, the library, student union, and all academic buildings.', 'The project, funded through the University\'s infrastructure development budget with partial support from the POTRAZ Universal Service Fund, involved replacing over 400 access points with Wi-Fi 6E compatible units.', '"Students can now stream, research, and collaborate without the frustrations of the old network," said ICT Director Eng. Portia Samasuwo. "Peak-hour congestion is a thing of the past."', 'The new network also features WPA3 security encryption and a dedicated research-grade subnet for laboratory and server use. Students and staff must re-register their devices once via the self-service portal at connect.msu.ac.zw.']
+  },
+  {
+    id: 9,
+    cat: 'research',
+    badge: 'cat-research',
+    label: 'Research',
+    emoji: '🌿',
+    thumbClass: 'thumb-teal',
+    title: 'MSU Plant Science Department Discovers New Drought-Resistant Sorghum Variety',
+    excerpt: 'Researchers have identified and cultivated a new sorghum strain showing 40% better yield than conventional varieties under simulated drought conditions.',
+    author: 'Dr. Munyaradzi Hove',
+    time: '5d ago',
+    likes: 278,
+    comments: 39,
+    full: ['Scientists at MSU\'s Department of Crop Science have announced a significant breakthrough: the development of a new drought-resistant sorghum variety designated MSU-SR12, which outperforms conventional commercial varieties by over 40% in yield under water-stressed conditions.', 'The strain was developed through a five-year selective breeding programme led by Dr. Zvidzai Murape, combining traditional crop science methods with genomic marker-assisted selection.', '"Given Zimbabwe\'s increasingly erratic rainfall, this is not just an academic achievement — it is a food security tool," said Dr. Murape. "We are currently in discussion with AGRITEX for fast-tracked extension rollout."', 'Field trials were conducted across sites in Gweru, Masvingo, and Bulawayo. Results are published in the African Journal of Agricultural Research and the full data has been shared with the Ministry of Lands, Agriculture, Water, Climate and Rural Resettlement.']
+  },
+  {
+    id: 10,
+    cat: 'events',
+    badge: 'cat-events',
+    label: 'Events',
+    emoji: '🎵',
+    thumbClass: 'thumb-gold',
+    title: 'MSU Freshers\' Ball 2026: Tickets Now On Sale — Theme Revealed as "Golden Futures"',
+    excerpt: 'The most anticipated social event of the year is back. The 2026 Freshers\' Ball will be held at Midlands Hotel, Gweru on May 30.',
+    author: 'SRC Events Committee',
+    time: '1d ago',
+    likes: 634,
+    comments: 97,
+    full: ['The MSU Students Representative Council has officially unveiled the theme for the 2026 Freshers\' Ball: "Golden Futures" — a nod to the university\'s golden jubilee anniversary and the bright prospects that lie ahead for the newest cohort of MSU students.', 'The gala event will be held on Friday, May 30 at the Midlands Hotel Grand Ballroom, with doors opening at 6:30 PM. Entertainment will be provided by Gweru\'s top DJ crew, a live band, and a special performance by popular Afrobeats artist Jah Signal.', '"We want first-years to feel truly welcomed into the MSU family," said SRC President Farinah Moyo. "This is their night to shine."', 'Tickets are available now: ZiG 1,500 for single admission and ZiG 2,800 for couples. Dress code is formal/semi-formal. The event is open to all registered MSU students. Purchase tickets through the SRC office or MSU Pulse app.']
+  },
+  {
+    id: 11,
+    cat: 'academics',
+    badge: 'cat-academics',
+    label: 'Academics',
+    emoji: '🏆',
+    thumbClass: 'thumb-blue',
+    title: 'MSU Students Win 3 of Top 5 Places at Zimbabwe Science Olympiad 2026',
+    excerpt: 'Students from the Faculty of Natural Sciences dominated the national Science Olympiad, bringing home gold in Biology, silver in Chemistry, and bronze in Physics.',
+    author: 'Academic Affairs Office',
+    time: '3d ago',
+    likes: 487,
+    comments: 58,
+    full: ['Midlands State University has reason to celebrate after students swept three of the top five positions at the 2026 Zimbabwe National Science Olympiad, held in Harare last weekend.', 'Tanatswa Makoni (BSc Biology, Year 2) claimed the Gold Medal in the Biological Sciences category, while Rutendo Chaka (BSc Chemistry, Year 3) earned Silver in Chemistry. A Bronze Medal in Physics was won by Tadiwa Zuze (BSc Physics, Year 2).', '"These students represent the very best of what science education at MSU can produce," said Deputy Vice Chancellor Academic Prof. Grace Sibanda. "We are immensely proud."', 'The Olympiad featured 420 participants from 22 universities across Zimbabwe. MSU has now topped the team rankings for the third consecutive year. All three medalists have been shortlisted for full postgraduate scholarships.']
+  }
+];
+
+const trending = [
+  { text: 'Eagles advance to ZUSA Finals', meta: '3.2K views · 2h ago', cat: 'sports' },
+  { text: 'New AI & Data Science programme launched', meta: '2.1K views · 5h ago', cat: 'academics' },
+  { text: 'Freshers\' Ball theme: Golden Futures', meta: '1.9K views · 1d ago', cat: 'events' },
+  { text: 'Campus Wi-Fi upgrade now complete', meta: '1.6K views · 6h ago', cat: 'student-life' },
+  { text: 'Drama Club wins national theatre award', meta: '1.3K views · 4d ago', cat: 'culture' },
+];
+
+const events = [
+  { day: '02', month: 'May', title: 'Drama Club Homecoming Show', loc: 'MSU Great Hall · Free Entry' },
+  { day: '15', month: 'May', title: 'Semester 2 Registration Opens', loc: 'Student Portal · Online' },
+  { day: '18', month: 'May', title: 'ZUSA Football Finals', loc: 'Bulawayo Athletic Club' },
+  { day: '30', month: 'May', title: 'Freshers\' Ball 2026', loc: 'Midlands Hotel · Formal' },
+  { day: '07', month: 'Jun', title: 'Annual Cultural Gala', loc: 'MSU Great Hall · ZiG 500' },
+];
+
+const pollData = {
+  options: ['Sports & Recreation', 'Academic Facilities', 'Student Housing', 'Mental Health Services'],
+  votes: [312, 445, 289, 201],
+  selected: null
+};
+
+let currentCat = 'all';
+let likedArticles = new Set();
+let bookmarkedArticles = new Set();
+
+function renderTrending() {
+  const el = document.getElementById('trendingList');
+  el.innerHTML = trending.map((t, i) => `
+    <div class="trend-item" onclick="setCategory(document.querySelector('[data-cat=\\'${t.cat}\\']'), '${t.cat}')">
+      <span class="trend-num">${i + 1}</span>
+      <div>
+        <div class="trend-text">${t.text}</div>
+        <div class="trend-meta">${t.meta}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderEvents() {
+  const el = document.getElementById('eventList');
+  el.innerHTML = events.map(e => `
+    <div class="event-item">
+      <div class="event-date-block">
+        <div class="event-day">${e.day}</div>
+        <div class="event-month">${e.month}</div>
+      </div>
+      <div>
+        <div class="event-title">${e.title}</div>
+        <div class="event-loc">${e.loc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPoll() {
+  const el = document.getElementById('pollOptions');
+  const total = pollData.votes.reduce((a, b) => a + b, 0);
+  el.innerHTML = pollData.options.map((opt, i) => {
+    const pct = Math.round(pollData.votes[i] / total * 100);
+    const sel = pollData.selected === i ? 'selected' : '';
+    return `
+      <div class="poll-option ${sel}" onclick="votePoll(${i})" id="poll-${i}">
+        <div class="poll-bar-wrap">
+          <div class="poll-bar" style="width:${pollData.selected !== null ? pct + '%' : '0%'}"></div>
+          <div class="poll-text">
+            <span>${opt}</span>
+            ${pollData.selected !== null ? `<span class="poll-pct">${pct}%</span>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function votePoll(idx) {
+  if (pollData.selected !== null) return;
+  pollData.selected = idx;
+  pollData.votes[idx] += 1;
+  renderPoll();
+  const total = pollData.votes.reduce((a, b) => a + b, 0);
+  document.getElementById('pollFooter').textContent = `${total.toLocaleString()} votes · Ends Friday`;
+}
+
+function renderNews() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const grid = document.getElementById('newsGrid');
+  const noRes = document.getElementById('noResults');
+  const filtered = articles.filter(a => {
+    const matchCat = currentCat === 'all' || a.cat === currentCat;
+    const matchQ = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q);
+    return matchCat && matchQ && a.id !== 0;
+  });
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noRes.style.display = 'block';
+    return;
+  }
+  noRes.style.display = 'none';
+  grid.innerHTML = filtered.map(a => `
+    <div class="news-card" onclick="openArticle(${a.id})">
+      <div class="card-thumb ${a.thumbClass}" style="font-size:48px; display:flex; align-items:center; justify-content:center;">${a.emoji}</div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-badge ${a.badge}">${a.label}</span>
+          <span style="font-size:11.5px; color:var(--ink-faint);">${a.time}</span>
+        </div>
+        <div class="card-title">${a.title}</div>
+        <div class="card-excerpt">${a.excerpt}</div>
+        <div class="card-footer">
+          <div class="card-author">By ${a.author}</div>
+          <div class="card-reactions">
+            <button class="reaction-btn ${likedArticles.has(a.id) ? 'liked' : ''}" onclick="toggleLike(event, ${a.id})" id="like-btn-${a.id}">
+              ♥ <span id="like-count-${a.id}">${a.likes + (likedArticles.has(a.id) ? 1 : 0)}</span>
+            </button>
+            <button class="reaction-btn ${bookmarkedArticles.has(a.id) ? 'bookmarked' : ''}" onclick="toggleBookmark(event, ${a.id})" id="bm-btn-${a.id}">
+              ${bookmarkedArticles.has(a.id) ? '★' : '☆'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setCategory(el, cat) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  currentCat = cat;
+  const hero = document.getElementById('heroCard');
+  const strip = document.getElementById('liveStrip');
+  if (cat === 'all' || cat === 'sports') {
+    hero.style.display = '';
+    strip.style.display = cat === 'all' || cat === 'sports' ? '' : 'none';
+  } else {
+    hero.style.display = 'none';
+    strip.style.display = 'none';
+  }
+  renderNews();
+}
+
+function handleSearch() { renderNews(); }
+
+function toggleLike(e, id) {
+  e.stopPropagation();
+  const btn = document.getElementById('like-btn-' + id);
+  const countEl = document.getElementById('like-count-' + id);
+  const art = articles.find(a => a.id === id);
+  if (likedArticles.has(id)) {
+    likedArticles.delete(id);
+    btn.classList.remove('liked');
+    countEl.textContent = art.likes;
+  } else {
+    likedArticles.add(id);
+    btn.classList.add('liked');
+    countEl.textContent = art.likes + 1;
+  }
+}
+
+function toggleBookmark(e, id) {
+  e.stopPropagation();
+  const btn = document.getElementById('bm-btn-' + id);
+  if (bookmarkedArticles.has(id)) {
+    bookmarkedArticles.delete(id);
+    btn.classList.remove('bookmarked');
+    btn.textContent = '☆';
+  } else {
+    bookmarkedArticles.add(id);
+    btn.classList.add('bookmarked');
+    btn.textContent = '★';
+  }
+}
+
+function openArticle(id) {
+  const a = articles.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('modalMeta').innerHTML = `
+    <span class="cat-badge ${a.badge}">${a.label}</span>
+    <span style="font-size:12px;color:var(--ink-faint);">${a.time} · By ${a.author}</span>
+  `;
+  document.getElementById('modalThumb').className = 'modal-thumb ' + a.thumbClass;
+  document.getElementById('modalThumb').innerHTML = `<span style="font-size:64px">${a.emoji}</span>`;
+  document.getElementById('modalTitle').textContent = a.title;
+  document.getElementById('modalContent').innerHTML = a.full.map(p => `<p>${p}</p>`).join('');
+  document.getElementById('modalByline').innerHTML = `<strong>MSU Pulse</strong> · Midlands State University Campus News · ${new Date().toLocaleDateString('en-ZW', {weekday:'long', year:'numeric', month:'long', day:'numeric'})}`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+let isDark = false;
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+
+renderTrending();
+renderEvents();
+renderPoll();
+renderNews();
+</script>
+</body>
+</html>
